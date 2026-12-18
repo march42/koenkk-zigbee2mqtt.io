@@ -1,7 +1,7 @@
 ---
-title: "Paulmann 503.95 control via MQTT"
-description: "Integrate your Paulmann 503.95 via Zigbee2MQTT with whatever smart home infrastructure you are using without the vendor's bridge or gateway."
-addedAt: 2026-12-01T14:10:53.740Z
+title: "Paulmann PLM_Dimmable_Light control via MQTT"
+description: "Integrate your Paulmann PLM_Dimmable_Light via Zigbee2MQTT with whatever smart home infrastructure you are using without the vendor's bridge or gateway."
+addedAt: 
 pageClass: device-page
 ---
 
@@ -11,15 +11,15 @@ pageClass: device-page
 <!-- Do not use h1 or h2 heading within "## Notes"-Section. -->
 <!-- !!!! -->
 
-# Paulmann 503.95
+# Paulmann PLM_Dimmable_Light
 
 |     |     |
 |-----|-----|
-| Model | 503.95  |
+| Model | PLM_Dimmable_Light  |
 | Vendor  | [Paulmann](/supported-devices/#v=Paulmann)  |
-| Description | SmartHome E27 Edison Bulb Filament 7W 806lm, tuneable white 2200K-6500K |
-| Exposes | identify, light (state, brightness, color_temp, color_temp_startup), effect, power_on_behavior |
-| Picture | ![Paulmann 503.95](https://www.zigbee2mqtt.io/images/devices/503.95.png) |
+| Description | Zigbee Dimmer, Switch/Dimm Controller or Dimmable Light,  |
+| Exposes | light (state, brightness), effect, power_on_behavior |
+| Picture | ![Paulmann PLM_Dimmable_Light](https://www.zigbee2mqtt.io/images/devices/PLM_Dimmable_Light.png) |
 
 
 
@@ -40,10 +40,18 @@ pageClass: device-page
 
 If there is no confirmation flashing in step 3 please wait a moment and start over.
 
-### Variants
+### Known Issues
 
-Different light variants have identical ZigBee modelID `CCT light`.
-In consequence those devices can show up inaccurate.
+#### StartUp Settings
+
+The default startup behaviour of the lights after reapplying supply power
+is switching On and starting with the same settings applied before disconnecting.
+This is not designed to be configurable.
+
+#### Variants
+
+Different light variants have the identical controller embedded without reprogramming.
+In consequence those devices have identical ZigBee modelID and show up inaccurate.
 <!-- Notes END: Do not edit below this line -->
 
 
@@ -51,33 +59,18 @@ In consequence those devices can show up inaccurate.
 ## Options
 *[How to use device type specific configuration](../guide/configuration/devices-groups.md#specific-device-options)*
 
-* `identify_timeout`: Sets the duration of the identification procedure in seconds (i.e., how long the device would flash).The value ranges from 1 to 30 seconds (default: 3). The value must be a number with a minimum value of `1` and with a maximum value of `30`
-
 * `transition`: Controls the transition time (in seconds) of on/off, brightness, color temperature (if applicable) and color (if applicable) changes. Defaults to `0` (no transition). The value must be a number with a minimum value of `0`
-
-* `color_sync`: When enabled colors will be synced, e.g. if the light supports both color x/y and color temperature a conversion from color x/y to color temperature will be done when setting the x/y color (default true). The value must be `true` or `false`
 
 * `state_action`: State actions will also be published as 'action' when true (default false). The value must be `true` or `false`
 
 
 ## Exposes
 
-### Identify (enum)
-Initiate device identification.
-Value will **not** be published in the state.
-It's not possible to read (`/get`) this value.
-To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"identify": "VALUE"}`.
-The possible values are: `identify`.
-
 ### Light 
-This light supports the following features: `state`, `brightness`, `color_temp`, `color_temp_startup`.
+This light supports the following features: `state`, `brightness`.
 - `state`: To control the state publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"state": "ON"}`, `{"state": "OFF"}` or `{"state": "TOGGLE"}`. To read the state send a message to `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"state": ""}`.
                 
 - `brightness`: To control the brightness publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"brightness": VALUE}` where `VALUE` is a number between `0` and `254`. To read the brightness send a message to `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"brightness": ""}`.
-                
-- `color_temp`: To control the color temperature (in reciprocal megakelvin a.k.a. mired scale) publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"color_temp": VALUE}` where `VALUE` is a number between `153` and `454`, the higher the warmer the color. To read the color temperature send a message to `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"color_temp": ""}`. Besides the numeric values the following values are accepted: `coolest`, `cool`, `neutral`, `warm`, `warmest`.
-                
-- `color_temp_startup`: To set the startup color temperature (in reciprocal megakelvin a.k.a. mired scale) publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"color_temp_startup": VALUE}` where `VALUE` is a number between `153` and `454`, the higher the warmer the color. To read the startup color temperature send a message to `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"color_temp_startup": ""}`. Besides the numeric values the following values are accepted: `coolest`, `cool`, `neutral`, `warm`, `warmest`, `previous`.
                 
 
 #### On with timed off
@@ -104,16 +97,6 @@ To do this send a payload like below to `zigbee2mqtt/FRIENDLY_NAME/set`
   "brightness_move": -40, // Starts moving brightness down at 40 units per second
   "brightness_move": 0, // Stop moving brightness
   "brightness_step": 40 // Increases brightness by 40
-  "color_temp_move": 60, // Starts moving color temperature up at 60 units per second
-  "color_temp_move": -40, // Starts moving color temperature down at 40 units per second
-  "color_temp_move": "stop", // Stop moving color temperature
-  "color_temp_move": "release", // Stop moving color temperature
-  "color_temp_move": 0, // Stop moving color temperature
-  "color_temp_move": "up", // Move to warmer color temperature at default rate
-  "color_temp_move": 1, // Move to warmer color temperature at default rate
-  "color_temp_move": "down", // Move to cooler color temperature at default rate
-  "color_temp_move": {"rate": 30, "minimum": 150, "maximum": 500}, // Move with custom rate and constraints
-  "color_temp_step": 99, // Increase color temperature by 99
 }
 ````
 

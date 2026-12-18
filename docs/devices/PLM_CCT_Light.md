@@ -1,7 +1,7 @@
 ---
-title: "Paulmann 50044/50045 control via MQTT"
-description: "Integrate your Paulmann 50044/50045 via Zigbee2MQTT with whatever smart home infrastructure you are using without the vendor's bridge or gateway."
-addedAt: 2020-01-14T19:34:25Z
+title: "Paulmann PLM_CCT_Light control via MQTT"
+description: "Integrate your Paulmann PLM_CCT_Light via Zigbee2MQTT with whatever smart home infrastructure you are using without the vendor's bridge or gateway."
+addedAt: 2026-12-18T18:58:32.219Z
 pageClass: device-page
 ---
 
@@ -11,21 +11,47 @@ pageClass: device-page
 <!-- Do not use h1 or h2 heading within "## Notes"-Section. -->
 <!-- !!!! -->
 
-# Paulmann 50044/50045
+# Paulmann PLM_CCT_Light
 
 |     |     |
 |-----|-----|
-| Model | 50044/50045  |
+| Model | PLM_CCT_Light  |
 | Vendor  | [Paulmann](/supported-devices/#v=Paulmann)  |
-| Description | SmartHome Zigbee Dimmer or LED-stripe |
-| Exposes | light (state, brightness), effect, power_on_behavior |
-| Picture | ![Paulmann 50044/50045](https://www.zigbee2mqtt.io/images/devices/50044-50045.png) |
+| Description | Smart Home Light, Tuneable White 2700-6500K |
+| Exposes | light (state, brightness, color_temp, color_temp_startup, level_config), effect, power_on_behavior |
+| Picture | ![Paulmann PLM_CCT_Light](https://www.zigbee2mqtt.io/images/devices/PLM_CCT_Light.png) |
 
 
 
 <!-- Notes BEGIN: You can edit here. Add "## Notes" headline if not already present. -->
+## Notes
 
+### Factory Reset and Pairing
 
+1. Starting from Power On state
+2. Repeated five times switching power Off an On again.
+  - Off for 2-3 seconds
+  - On for 1-2 seconds
+3. After successful factory resetting
+  - the bulb "breathes" or flashes
+    and powers up to 100% brightness
+  - starts discovery mode
+4. The device is in discovery mode for 3 minutes
+
+If there is no confirmation flashing in step 3 please wait a moment and start over.
+
+### Known Issues
+
+#### StartUp Settings
+
+The default startup behaviour of the lights after reapplying supply power
+is switching On and starting with the same settings applied before disconnecting.
+This is not designed to be configurable.
+
+#### Variants
+
+Different light variants have the identical controller embedded without reprogramming.
+In consequence those devices have identical ZigBee modelID and show up inaccurate.
 <!-- Notes END: Do not edit below this line -->
 
 
@@ -35,16 +61,22 @@ pageClass: device-page
 
 * `transition`: Controls the transition time (in seconds) of on/off, brightness, color temperature (if applicable) and color (if applicable) changes. Defaults to `0` (no transition). The value must be a number with a minimum value of `0`
 
+* `color_sync`: When enabled colors will be synced, e.g. if the light supports both color x/y and color temperature a conversion from color x/y to color temperature will be done when setting the x/y color (default true). The value must be `true` or `false`
+
 * `state_action`: State actions will also be published as 'action' when true (default false). The value must be `true` or `false`
 
 
 ## Exposes
 
 ### Light 
-This light supports the following features: `state`, `brightness`.
+This light supports the following features: `state`, `brightness`, `color_temp`, `color_temp_startup`, `level_config`.
 - `state`: To control the state publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"state": "ON"}`, `{"state": "OFF"}` or `{"state": "TOGGLE"}`. To read the state send a message to `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"state": ""}`.
                 
 - `brightness`: To control the brightness publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"brightness": VALUE}` where `VALUE` is a number between `0` and `254`. To read the brightness send a message to `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"brightness": ""}`.
+                
+- `color_temp`: To control the color temperature (in reciprocal megakelvin a.k.a. mired scale) publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"color_temp": VALUE}` where `VALUE` is a number between `153` and `370`, the higher the warmer the color. To read the color temperature send a message to `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"color_temp": ""}`. Besides the numeric values the following values are accepted: `coolest`, `cool`, `neutral`, `warmest`.
+                
+- `color_temp_startup`: To set the startup color temperature (in reciprocal megakelvin a.k.a. mired scale) publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"color_temp_startup": VALUE}` where `VALUE` is a number between `153` and `370`, the higher the warmer the color. To read the startup color temperature send a message to `zigbee2mqtt/FRIENDLY_NAME/get` with payload `{"color_temp_startup": ""}`. Besides the numeric values the following values are accepted: `coolest`, `cool`, `neutral`, `warmest`, `previous`.
                 
 
 #### On with timed off
@@ -71,6 +103,16 @@ To do this send a payload like below to `zigbee2mqtt/FRIENDLY_NAME/set`
   "brightness_move": -40, // Starts moving brightness down at 40 units per second
   "brightness_move": 0, // Stop moving brightness
   "brightness_step": 40 // Increases brightness by 40
+  "color_temp_move": 60, // Starts moving color temperature up at 60 units per second
+  "color_temp_move": -40, // Starts moving color temperature down at 40 units per second
+  "color_temp_move": "stop", // Stop moving color temperature
+  "color_temp_move": "release", // Stop moving color temperature
+  "color_temp_move": 0, // Stop moving color temperature
+  "color_temp_move": "up", // Move to warmer color temperature at default rate
+  "color_temp_move": 1, // Move to warmer color temperature at default rate
+  "color_temp_move": "down", // Move to cooler color temperature at default rate
+  "color_temp_move": {"rate": 30, "minimum": 150, "maximum": 500}, // Move with custom rate and constraints
+  "color_temp_step": 99, // Increase color temperature by 99
 }
 ````
 

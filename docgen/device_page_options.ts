@@ -28,6 +28,8 @@ function getOptionDocs(option: Option) {
         extra = `The value must be \`${option.value_on}\` or \`${option.value_off}\``;
     } else if (option.type === 'enum') {
         extra = `The value must be one of ${option.values.map((v) => `\`${v}\``).join(', ')}`;
+    } else if (option.type === 'list' && option.property === 'software_zones') {
+        extra = `TODO: software_zones list (Lumi/Aqara FP400)`;
     } else if (option.type === 'list') {
         if (option.item_type.type === 'enum') {
             extra = `The value must be a list of ${option.item_type.values.map((v) => `\`${v}\``).join(', ')}`;

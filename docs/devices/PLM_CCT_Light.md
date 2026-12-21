@@ -18,7 +18,7 @@ pageClass: device-page
 | Model | PLM_CCT_Light  |
 | Vendor  | [Paulmann](/supported-devices/#v=Paulmann)  |
 | Description | Smart Home Light, Tuneable White 2700-6500K |
-| Exposes | light (state, brightness, color_temp, color_temp_startup, level_config), effect, power_on_behavior |
+| Exposes | identify, light (state, brightness, color_temp, color_temp_startup, level_config), effect, power_on_behavior |
 | Picture | ![Paulmann PLM_CCT_Light](https://www.zigbee2mqtt.io/images/devices/PLM_CCT_Light.png) |
 
 
@@ -59,6 +59,8 @@ In consequence those devices have identical ZigBee modelID and show up inaccurat
 ## Options
 *[How to use device type specific configuration](../guide/configuration/devices-groups.md#specific-device-options)*
 
+* `identify_timeout`: Sets the duration of the identification procedure in seconds (i.e., how long the device would flash).The value ranges from 1 to 30 seconds (default: 3). The value must be a number with a minimum value of `1` and with a maximum value of `30`
+
 * `transition`: Controls the transition time (in seconds) of on/off, brightness, color temperature (if applicable) and color (if applicable) changes. Defaults to `0` (no transition). The value must be a number with a minimum value of `0`
 
 * `color_sync`: When enabled colors will be synced, e.g. if the light supports both color x/y and color temperature a conversion from color x/y to color temperature will be done when setting the x/y color (default true). The value must be `true` or `false`
@@ -67,6 +69,13 @@ In consequence those devices have identical ZigBee modelID and show up inaccurat
 
 
 ## Exposes
+
+### Identify (enum)
+Initiate device identification.
+Value will **not** be published in the state.
+It's not possible to read (`/get`) this value.
+To write (`/set`) a value publish a message to topic `zigbee2mqtt/FRIENDLY_NAME/set` with payload `{"identify": "VALUE"}`.
+The possible values are: `identify`.
 
 ### Light 
 This light supports the following features: `state`, `brightness`, `color_temp`, `color_temp_startup`, `level_config`.

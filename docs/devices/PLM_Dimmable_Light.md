@@ -1,7 +1,7 @@
 ---
 title: "Paulmann PLM_Dimmable_Light control via MQTT"
 description: "Integrate your Paulmann PLM_Dimmable_Light via Zigbee2MQTT with whatever smart home infrastructure you are using without the vendor's bridge or gateway."
-addedAt: 
+addedAt: 2026-12-21T11:17:21.661Z
 pageClass: device-page
 ---
 

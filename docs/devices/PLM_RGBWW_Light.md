@@ -1,7 +1,7 @@
 ---
 title: "Paulmann PLM_RGBWW_Light control via MQTT"
 description: "Integrate your Paulmann PLM_RGBWW_Light via Zigbee2MQTT with whatever smart home infrastructure you are using without the vendor's bridge or gateway."
-addedAt: 
+addedAt: 2026-12-28T08:33:35.333Z
 pageClass: device-page
 ---
 
@@ -17,7 +17,7 @@ pageClass: device-page
 |-----|-----|
 | Model | PLM_RGBWW_Light  |
 | Vendor  | [Paulmann](/supported-devices/#v=Paulmann)  |
-| Description | Smart Home Zigbee LED RGBWW 2200-6500K |
+| Description | Smart Home LED RGBWW 2200-6500K |
 | Exposes | identify, light (state, brightness, color_temp, color_temp_startup, color_xy, color_hs, level_config), effect, power_on_behavior |
 | Picture | ![Paulmann PLM_RGBWW_Light](https://www.zigbee2mqtt.io/images/devices/PLM_RGBWW_Light.png) |
 
